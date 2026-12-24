@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {VERBS} from '../src/verbs.mjs';import {makeQueue,accepts,matches,KEYS} from '../src/quiz.mjs';
+test('70 original entries, all four classes and unchanged persistence keys',()=>{assert.equal(VERBS.length,70);assert.deepEqual([...new Set(VERBS.map(x=>x.type))],['AAA','ABA','ABB','ABC']);assert.equal(KEYS.stats,'verbStats_v9');assert.equal(KEYS.stars,'checkedVerbs_v9');});
+test('original weighting, capped at four extra attempts, filtered modes and stars',()=>{const v=VERBS[0];assert.equal(makeQueue(VERBS,'random',{},{}).length,70);assert.equal(makeQueue(VERBS,'checked',{},{}).length,0);assert.equal(makeQueue(VERBS,'checked',{[v.base]:true},{[v.base]:15}).length,5);for(const t of ['AAA','ABA','ABB','ABC'])assert.ok(makeQueue(VERBS,t,{},{}).every(x=>x.type===t));});
+test('accepts alternatives and case and searches all forms and meanings',()=>{assert.ok(accepts('  WAS ',['was','were']));assert.ok(!accepts('bare',['was','were']));const v={base:'go',past:'went',pp:'gone',meaning:'行く'};['go','WENT','gone','行'].forEach(s=>assert.ok(matches(v,s)));});
