@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Irregular Verbs"><rect width="64" height="64" rx="14" fill="#1F2021"/><path d="M15 20h34M15 32h22M15 44h34" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="m40 32 8-8m-8 8 8 8" stroke="#66A2DE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Verb Master">
+  <rect width="64" height="64" rx="14" fill="#1F2021"/>
+  <path d="M13 17h8l12 29 12-29h8L36.5 53h-7Z" fill="#FFFFFF"/>
+  <path d="M43 12H29m0 0 5-5m-5 5 5 5" fill="none" stroke="#66A2DE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
