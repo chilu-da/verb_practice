@@ -4,892 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark"><meta name="theme-color" content="#1F2021"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2"><title>Irregular Verbs Master</title>
+    <meta name="color-scheme" content="dark"><meta name="theme-color" content="#1F2021"><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2"><title>不規則動詞活用アプリ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
     <style>
-        :root {
-            --bg-primary: #0f172a;
-            --accent-main: #a5b4fc;
-            --accent-sub: #fbcfe8;
-            --text-main: #f1f5f9;
-            --text-dim: #6990c7;
-            --success: #86efac;
-            --error: #fca5a5;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.12);
-            --shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-
-            /* Easings */
-            --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
-            --ease-expo-in: cubic-bezier(0.95, 0.05, 0.795, 0.035);
-            --liquid-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            --liquid-ease: cubic-bezier(0.68, -0.6, 0.32, 1.6);
-            --tab-speed: 0.175s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        [data-theme="light"] {
-            --bg-primary: #f8fafc;
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.6);
-            --text-main: #1e293b;
-            --text-dim: #64748b;
-            --shadow: 0 20px 50px rgba(31, 38, 135, 0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            transition: background 0.5s ease;
-        }
-
-        .glass-panel {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        header {
-            padding: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 800px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 1.5rem;
-            background: linear-gradient(45deg, var(--accent-main), var(--accent-sub), var(--accent-main));
-            background-size: 200% 200%;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-            animation: gradientShift 3s ease infinite;
-        }
-
-        @keyframes gradientShift {
-
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .logo-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .logo-subtitle {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-top: -4px;
-            font-weight: 600;
-            text-align: right;
-            width: 100%;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .logo-subtitle a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .logo-subtitle a:hover {
-            color: var(--accent-main);
-        }
-
-        main {
-            flex: 1;
-            max-width: 600px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding-bottom: 140px;
-        }
-
-        .screen {
-            display: none;
-            opacity: 0;
-        }
-
-        .screen.active {
-            display: flex;
-            flex-direction: column;
-            animation: screenFadeIn 0.5s var(--liquid-ease) forwards;
-        }
-
-        @keyframes screenFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mode Selector */
-        .mode-selector {
-            padding: 8px;
-            margin-bottom: 15px;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .mode-selector::-webkit-scrollbar {
-            display: none;
-        }
-
-        .mode-btn {
-            padding: 10px 18px;
-            border-radius: 18px;
-            border: 1px solid var(--glass-border);
-            background: transparent;
-            color: var(--text-dim);
-            font-size: 0.8rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.3s var(--liquid-ease);
-        }
-
-        .mode-btn.active {
-            background: var(--accent-main);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 8px 20px rgba(165, 180, 252, 0.4);
-            transform: translateY(-2px);
-        }
-
-        /* Quiz UI */
-        .quiz-card {
-            padding: 45px 28px;
-            text-align: center;
-            animation: none;
-        }
-
-        @keyframes cardFloat {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-5px);
-            }
-        }
-
-        .meaning-display {
-            font-size: 2.4rem;
-            font-weight: 800;
-            margin-bottom: 40px;
-            animation: meaningPop 0.5s var(--liquid-bounce);
-        }
-
-        @keyframes meaningPop {
-            0% {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .input-row {
-            display: flex;
-            align-items: flex-end;
-            gap: 14px;
-            margin-bottom: 24px;
-            width: 100%;
-        }
-
-        .input-container {
-            flex: 1;
-            text-align: left;
-        }
-
-        .field-label {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            margin-bottom: 8px;
-            padding-left: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .verb-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.04);
-            border: 2px solid var(--glass-border);
-            border-radius: 18px;
-            padding: 16px 20px;
-            color: var(--text-main);
-            font-size: 1.15rem;
-            font-weight: 600;
-            outline: none;
-            transition: all 0.25s ease;
-        }
-
-        .verb-input:focus {
-            border-color: var(--accent-main);
-            box-shadow: 0 0 0 5px rgba(165, 180, 252, 0.12);
-        }
-
-        .verb-input.correct {
-            border-color: var(--success);
-            background: rgba(134, 239, 172, 0.08);
-            animation: bounceInput 0.6s var(--liquid-bounce);
-        }
-
-        @keyframes bounceInput {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            40% {
-                transform: scale(1.08);
-            }
-        }
-
-        .verb-input.error {
-            border-color: var(--error);
-            background: rgba(252, 165, 165, 0.08);
-        }
-
-        .verb-input.disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .check-btn {
-            width: 56px;
-            height: 56px;
-            border-radius: 18px;
-            border: none;
-            background: var(--accent-main);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-        }
-
-        .check-btn:hover:not(.disabled) {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 8px 25px rgba(165, 180, 252, 0.5);
-        }
-
-        .check-btn:active:not(.disabled) {
-            transform: scale(0.9) rotate(-5deg);
-        }
-
-        .check-btn.disabled {
-            background: var(--text-dim);
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        .check-btn i {
-            transition: transform 0.3s var(--liquid-ease);
-        }
-
-        .check-btn:hover:not(.disabled) i {
-            transform: translateX(3px);
-        }
-
-        .shake {
-            animation: shakeEffect 0.4s both;
-        }
-
-        @keyframes shakeEffect {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            20% {
-                transform: translateX(-6px);
-            }
-
-            40% {
-                transform: translateX(6px);
-            }
-
-            60% {
-                transform: translateX(-4px);
-            }
-
-            80% {
-                transform: translateX(4px);
-            }
-        }
-
-        /* List Screen */
-        .verb-row {
-            padding: 16px 20px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-            position: relative;
-        }
-
-        .verb-row:hover {
-            transform: translateX(8px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .verb-row:active {
-            transform: scale(0.98);
-        }
-
-        .verb-row .meaning {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            font-weight: 700;
-        }
-
-        .check-toggle {
-            margin-right: 15px;
-            color: var(--text-dim);
-            font-size: 1.2rem;
-            transition: all 0.3s var(--liquid-bounce);
-            cursor: pointer;
-        }
-
-        .check-toggle.checked {
-            color: var(--accent-sub);
-            transform: scale(1.2) rotate(360deg);
-            text-shadow: 0 0 10px var(--accent-sub);
-        }
-
-        /* Search Bar */
-        .search-container {
-            margin-bottom: 24px;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 16px 20px 16px 50px;
-            border-radius: 16px;
-            border: 1px solid var(--glass-border);
-            background: var(--glass-bg);
-            color: var(--text-main);
-            font-size: 1rem;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        .search-input:focus {
-            box-shadow: 0 0 0 2px var(--accent-main);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-dim);
-            pointer-events: none;
-        }
-
-        .no-results {
-            text-align: center;
-            color: var(--text-dim);
-            padding: 40px;
-            font-size: 0.9rem;
-        }
-
-        .verb-row .forms {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        /* Detail Modal - Liquid Glass Card with Expo Easing */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.4);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 440px;
-            padding: 60px 30px;
-            position: relative;
-            background: var(--bg-primary);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 50px;
-            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.45);
-            text-align: center;
-
-            /* Initial State: Scale 0 with Expo Easing */
-            transform: scale(0);
-            opacity: 0;
-            transition: transform 0.7s var(--ease-expo-out), opacity 0.5s var(--ease-expo-out);
-        }
-
-        /* Entry State */
-        .modal-overlay.active .modal-card {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        /* Exit State Override */
-        .modal-overlay.closing .modal-card {
-            transform: scale(0);
-            opacity: 0;
-            transition: transform 0.6s var(--ease-expo-in), opacity 0.4s var(--ease-expo-in);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 25px;
-            right: 25px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s var(--ease-expo-out);
-        }
-
-        .modal-close:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: scale(1.1) rotate(90deg);
-        }
-
-        .modal-close:active {
-            transform: scale(0.9) rotate(180deg);
-        }
-
-        .modal-meaning {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 55px;
-            background: linear-gradient(135deg, var(--accent-main), var(--accent-sub), var(--accent-main));
-            background-size: 200% 200%;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 5px 15px rgba(165, 180, 252, 0.4));
-            animation: gradientShift 3s ease infinite;
-        }
-
-        .modal-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .modal-cell {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            animation: cellSlideUp 0.6s var(--liquid-bounce) backwards;
-        }
-
-        .modal-cell:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .modal-cell:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .modal-cell:nth-child(3) {
-            animation-delay: 0.3s;
-        }
-
-        @keyframes cellSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-label {
-            font-size: 0.7rem;
-            color: var(--text-dim);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-        }
-
-        .modal-value {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.04);
-            padding: 24px 4px;
-            border-radius: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-        }
-
-        .modal-value:hover {
-            transform: scale(1.08) translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            bottom: 32px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 400px;
-            display: flex;
-            padding: 8px;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(30px) saturate(180%);
-            -webkit-backdrop-filter: blur(30px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 32px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        /* アニメーションするインジケーター */
-        .nav-indicator {
-            position: absolute;
-            height: calc(100% - 16px);
-            top: 8px;
-            left: 8px;
-            background: var(--accent-main);
-            border-radius: 24px;
-            transition:
-                left 0.45s var(--liquid-ease),
-                width 0.75s var(--liquid-ease),
-                transform 0.3s ease;
-            z-index: -1;
-            box-shadow: 0 8px 20px rgba(165, 180, 252, 0.5);
-        }
-
-        .nav-indicator.stretching {
-            transform: scaleX(1.15);
-        }
-
-        /* ナビボタン */
-        nav button {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-dim);
-            padding: 12px 0;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            transition: color 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            position: relative;
-        }
-
-        nav button i {
-            font-size: 1.2rem;
-            margin-bottom: 2px;
-            transition: transform 0.4s var(--liquid-ease);
-        }
-
-        nav button.active {
-            color: #fff;
-        }
-
-        nav button.active i {
-            transform: scale(1.1);
-        }
-
-        .group-header {
-            margin: 32px 0 18px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            color: var(--accent-main);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .group-header::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--glass-border);
-        }
-
-        .theme-toggle {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            width: 48px;
-            height: 48px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-main);
-            transition: all 0.4s var(--liquid-ease);
-        }
-
-        .theme-toggle:hover {
-            transform: rotate(15deg) scale(1.1);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .theme-toggle:active {
-            transform: rotate(-15deg) scale(0.9);
-        }
-
-        .theme-toggle i {
-            transition: transform 0.5s var(--liquid-ease);
-        }
-
-        .theme-toggle:hover i {
-            transform: rotate(360deg);
-        }
-
-        /* Stats */
-        .stat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .stat-item {
-            padding: 30px 18px;
-            text-align: center;
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-5px) scale(1.03);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--accent-main);
-            transition: transform 0.3s var(--liquid-ease);
-        }
-
-        .stat-item:hover .stat-value {
-            transform: scale(1.15);
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            margin-top: 8px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        /* Mistake List */
-        .mistake-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .mistake-item {
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-        }
-
-        .mistake-item:hover {
-            transform: translateX(8px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .mistake-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .mistake-word {
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-main);
-        }
-
-        .mistake-meaning {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        .mistake-count {
-            background: var(--error);
-            color: #1e293b;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 0.85rem;
-            animation: pulseCount 2s ease-in-out infinite;
-        }
-
-        @keyframes pulseCount {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-        }
-
-        .no-mistakes {
-            padding: 30px;
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 0.9rem;
-            animation: celebrateBounce 1s var(--liquid-bounce);
-        }
-
-        @keyframes celebrateBounce {
-            0% {
-                transform: scale(0);
-                opacity: 0;
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* Reset Button */
-        .reset-btn {
-            margin-top: 40px;
-            width: 100%;
-            padding: 18px 24px;
-            border: none;
-            border-radius: 20px;
-            background: linear-gradient(135deg, var(--error), #f87171);
-            color: white;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: transform 0.3s var(--liquid-ease), box-shadow 0.3s ease;
-        }
-
-        .reset-btn:hover {
-            transform: scale(1.03);
-            box-shadow: 0 10px 30px rgba(252, 165, 165, 0.4);
-        }
-
-        .reset-btn:active {
-            transform: scale(0.97);
-        }
-
-        .reset-btn i {
-            transition: transform 0.4s var(--liquid-ease);
-        }
-
-        .reset-btn:hover i {
-            transform: rotate(-360deg);
-        }
-    </style>
+:root{color-scheme:dark;--bg-primary:#1F2021;--surface:#2C2D2E;--hover:#3B3C3D;--text-main:#fff;--text-dim:#A3A4A4;--accent-main:#66A2DE;--success:#66DE84;--error:#DE6666;font:400 16px/1.5 "Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--text-main);min-height:100dvh;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:transparent}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--accent-main);outline-offset:3px}input:focus-visible{outline:2px solid var(--accent-main);outline-offset:2px}button,input,a{touch-action:manipulation}i{font-size:20px;line-height:1}header{max-width:760px;margin:auto;display:flex;align-items:center;padding:16px 24px;gap:16px}header h1{font-size:18px;font-weight:500;margin:0}.icon-button,.modal-close{height:44px;width:44px;display:grid;place-items:center;border-radius:10px;flex:none}.icon-button:hover,.modal-close:hover{background:var(--hover)}
+main{width:min(100%,680px);margin:auto;padding:16px 32px 64px}.screen{display:none}.screen.active{display:block}.screen:focus{outline:none}.screen-title{font-size:22px;font-weight:500;margin:0 0 24px}.glass-panel{background:transparent}
+.mode-selector{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:32px;padding:4px;background:var(--surface);border-radius:12px}.mode-btn{flex:1;min-width:44px;min-height:40px;border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap;color:var(--text-dim);transition:background .2s,color .2s}.mode-btn:hover{background:var(--hover);color:#fff}.mode-btn.active{background:var(--hover);color:#fff}.mode-btn.active::after{content:"";display:block;margin:3px auto 0;width:12px;height:2px;border-radius:2px;background:var(--accent-main)}.mode-btn.active{padding-bottom:3px}.mode-btn i{font-size:18px}
+.quiz-card{padding:0 0 24px}.meaning-display{font-size:clamp(26px,6vw,38px);font-weight:500;letter-spacing:0;line-height:1.4;margin:0 0 32px;overflow-wrap:anywhere}.input-row{display:flex;align-items:flex-end;gap:12px;margin:0 0 20px}.input-container{flex:1;min-width:0}.field-label{display:block;margin:0 0 8px;font-size:14px;color:var(--text-dim)}.verb-input,.search-input{width:100%;background:var(--surface);border:1px solid transparent;border-radius:12px;min-height:52px;padding:12px 14px;color:var(--text-main);font-size:17px;outline:none}.verb-input::placeholder,.search-input::placeholder{color:var(--text-dim)}.verb-input:disabled{opacity:.65}.verb-input.correct{border-color:var(--success);opacity:1}.verb-input.error{border-color:var(--error)}.check-btn{width:52px;min-width:52px;height:52px;border-radius:12px;background:#fff;color:var(--bg-primary);display:grid;place-items:center;transition:background .2s}.check-btn:hover:not(.disabled){background:#D4D5D5}.check-btn.disabled,.check-btn:disabled{background:var(--surface);color:var(--text-dim);cursor:default}.feedback{min-height:24px;color:var(--error);margin:0;font-size:14px}
+.search-container{position:relative;margin:0 0 24px}.search-input{padding-left:44px;font-size:16px}.search-icon{position:absolute;left:14px;top:16px;color:var(--text-dim);pointer-events:none}.group-header{margin:28px 0 10px;font-size:14px;font-weight:500;color:var(--text-dim)}.verb-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;min-height:68px;border-radius:12px}.verb-row:hover{background:var(--surface)}.verb-detail{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:68px;width:100%;padding:8px 10px 8px 0}.verb-detail>span:first-child{min-width:0}.verb-base{display:block;font-size:17px;font-weight:500}.forms{display:block;color:var(--text-dim);font-size:13px;overflow-wrap:anywhere}.meaning{color:var(--text-dim);font-size:14px;text-align:right;max-width:40%}.check-toggle{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--text-dim)}.check-toggle:hover{background:var(--hover)}.check-toggle.checked{color:var(--accent-main)}.no-results,.no-mistakes{color:var(--text-dim);padding:20px 0;font-size:14px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-bottom:32px}.stat-item{padding:4px 0;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}.stat-value{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}.stat-label{font-size:14px;color:var(--text-dim)}.mistake-list{display:grid;gap:4px}.mistake-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px}.mistake-info{display:grid;gap:4px}.mistake-word{font-size:16px}.mistake-meaning,.mistake-count{color:var(--text-dim);font-size:14px}.reset-btn{margin-top:32px;color:var(--error);border-radius:10px;min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:8px}.reset-btn:hover{background:var(--surface)}
+nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1100;width:min(320px,86vw);height:100dvh;flex-direction:column;gap:4px;background:var(--surface);padding:20px;overflow:auto}.nav-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1099}.nav-overlay.open{display:block}.nav-brand{display:flex;gap:12px;align-items:center;padding:8px 8px 24px;font-size:15px}.nav-brand img{width:32px;height:32px}.nav-brand .icon-button{margin-left:auto}.nav-indicator{display:none}nav button:not(.icon-button){display:flex;align-items:center;gap:14px;padding:12px;min-height:48px;text-align:left;border-radius:10px;color:var(--text-dim)}nav button:hover,nav button.active{background:var(--hover);color:#fff}nav button.active i{color:var(--accent-main)}
+.modal-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:#0008;z-index:2000}.modal-overlay.active{display:flex}.modal-card{width:min(100%,440px);max-height:calc(100dvh - 48px);overflow:auto;background:var(--surface);padding:24px;border-radius:18px;position:relative}.modal-close{margin-left:auto}.modal-meaning{font-size:25px;font-weight:500;margin:4px 0 24px}.modal-grid{display:grid;gap:16px}.modal-cell{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.modal-label{color:var(--text-dim);font-size:14px;flex:none}.modal-value{font-size:18px;overflow-wrap:anywhere;text-align:right}
+@media(max-width:450px){header{padding:12px 16px}main{padding:12px 20px 48px}.meaning-display{margin-bottom:28px}.mode-selector{gap:2px}.mode-btn{font-size:12px;padding-inline:5px}.stat-grid{gap:16px}.stat-value{font-size:26px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FEQNPVE62W"></script>
 <script>
@@ -902,63 +35,58 @@
 
 <body data-theme="dark">
 
-    <header>
-        <div class="logo-wrapper">
-            <div class="logo">VERB MASTER</div>
-            <div class="logo-subtitle"><a href="https://github.com/chilu-da" target="_blank">by chiluda</a></div>
-        </div>
-    </header>
+    <header><button class="icon-button" id="menuButton" aria-label="メニューを開く" aria-expanded="false" aria-controls="navigation" onclick="toggleMenu(true)"><i class="ph ph-list" aria-hidden="true"></i></button><h1 id="pageHeading">練習</h1></header>
 
     <main>
         <section id="quizScreen" class="screen active">
             <div class="mode-selector glass-panel">
-                <button onclick="setQuizMode('random')" class="mode-btn active" data-mode="random">Random</button>
-                <button onclick="setQuizMode('checked')" class="mode-btn" data-mode="checked"><i class="fa-solid fa-star"></i></button>
-                <button onclick="setQuizMode('AAA')" class="mode-btn" data-mode="AAA">AAA</button>
-                <button onclick="setQuizMode('ABA')" class="mode-btn" data-mode="ABA">ABA</button>
-                <button onclick="setQuizMode('ABB')" class="mode-btn" data-mode="ABB">ABB</button>
-                <button onclick="setQuizMode('ABC')" class="mode-btn" data-mode="ABC">ABC</button>
+                <button onclick="setQuizMode('random')" class="mode-btn active" data-mode="random" aria-pressed="true">すべて</button>
+                <button onclick="setQuizMode('checked')" class="mode-btn" data-mode="checked" aria-pressed="false" aria-label="お気に入りの単語"><i class="ph ph-star" aria-hidden="true"></i></button>
+                <button onclick="setQuizMode('AAA')" class="mode-btn" data-mode="AAA" aria-pressed="false">AAA</button>
+                <button onclick="setQuizMode('ABA')" class="mode-btn" data-mode="ABA" aria-pressed="false">ABA</button>
+                <button onclick="setQuizMode('ABB')" class="mode-btn" data-mode="ABB" aria-pressed="false">ABB</button>
+                <button onclick="setQuizMode('ABC')" class="mode-btn" data-mode="ABC" aria-pressed="false">ABC</button>
             </div>
 
             <div class="quiz-card glass-panel" id="quizCard">
-                <div class="meaning-display" id="currentMeaning">---</div>
+                <div class="meaning-display" aria-live="polite" id="currentMeaning">---</div>
 
                 <div class="input-row">
                     <div class="input-container">
-                        <div class="field-label">Base (原形)</div>
-                        <input type="text" class="verb-input" id="inputBase" placeholder="Enter..." spellcheck="false"
+                        <label for="inputBase" class="field-label">原形</label>
+                        <input type="text" class="verb-input" id="inputBase" placeholder="" spellcheck="false"
                             autocomplete="off">
                     </div>
-                    <button class="check-btn" onclick="triggerCheck('base')"><i
-                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="check-btn" id="btnBase" aria-label="原形を回答" onclick="triggerCheck('base')"><i
+                            class="ph ph-arrow-right" aria-hidden="true"></i></button>
                 </div>
 
                 <div class="input-row">
                     <div class="input-container">
-                        <div class="field-label">Past (過去形)</div>
-                        <input type="text" class="verb-input disabled" id="inputPast" placeholder="Waiting..."
+                        <label for="inputPast" class="field-label">過去形</label>
+                        <input type="text" class="verb-input disabled" id="inputPast" placeholder=""
                             spellcheck="false" autocomplete="off" disabled>
                     </div>
-                    <button class="check-btn disabled" id="btnPast" onclick="triggerCheck('past')"><i
-                            class="fa-solid fa-arrow-right"></i></button>
+                    <button class="check-btn disabled" id="btnPast" aria-label="過去形を回答" disabled onclick="triggerCheck('past')"><i
+                            class="ph ph-arrow-right" aria-hidden="true"></i></button>
                 </div>
 
                 <div class="input-row">
                     <div class="input-container">
-                        <div class="field-label">P.P. (過去分詞)</div>
-                        <input type="text" class="verb-input disabled" id="inputPP" placeholder="Waiting..."
+                        <label for="inputPP" class="field-label">過去分詞</label>
+                        <input type="text" class="verb-input disabled" id="inputPP" placeholder=""
                             spellcheck="false" autocomplete="off" disabled>
                     </div>
-                    <button class="check-btn disabled" id="btnPP" onclick="triggerCheck('pp')"><i
-                            class="fa-solid fa-check"></i></button>
+                    <button class="check-btn disabled" id="btnPP" aria-label="過去分詞を回答" disabled onclick="triggerCheck('pp')"><i
+                            class="ph ph-check" aria-hidden="true"></i></button>
                 </div>
-            </div>
+            <p class="feedback" id="answerFeedback" role="status"></p></div>
         </section>
 
         <section id="listScreen" class="screen">
             <div class="search-container">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" class="search-input" id="searchInput" placeholder="Search (英語/日本語)...">
+                <i class="ph ph-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input type="text" class="search-input" id="searchInput" aria-label="単語を検索" placeholder="単語を検索">
             </div>
             <div class="verb-list" id="verbList"></div>
         </section>
@@ -982,26 +110,26 @@
                     <div class="stat-label">ミス数</div>
                 </div>
                 <div class="stat-item glass-panel" style="grid-column: span 2;">
-                    <div class="stat-value" id="statAvgTime">0.0s</div>
+                    <div class="stat-value" id="statAvgTime">0.0秒</div>
                     <div class="stat-label">平均解答時間</div>
                 </div>
             </div>
-            <div class="group-header" style="margin-top: 40px;">間違えやすい単語</div>
+            <div class="group-header" >間違えやすい単語</div>
             <div id="mistakeList" class="mistake-list"></div>
             <button class="reset-btn" onclick="resetStats()">
-                <i class="fa-solid fa-rotate-left"></i>
-                統計をリセット
+                <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                成績をリセット
             </button>
         </section>
     </main>
 
     <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
-        <div class="modal-card" id="modalCard" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMeaning" id="modalCard" onclick="event.stopPropagation()">
+            <button class="modal-close" aria-label="閉じる" onclick="closeModal()"><i class="ph ph-x" aria-hidden="true"></i></button>
             <div class="modal-meaning" id="modalMeaning">意味</div>
             <div class="modal-grid">
                 <div class="modal-cell">
-                    <div class="modal-label">現在形</div>
+                    <div class="modal-label">原形</div>
                     <div class="modal-value" id="modalBase">base</div>
                 </div>
                 <div class="modal-cell">
@@ -1016,14 +144,7 @@
         </div>
     </div>
 
-    <nav>
-        <div class="nav-indicator" id="navIndicator"></div>
-        <button onclick="showScreen('quiz')" id="nav-quiz" class="active"><i
-                class="fa-solid fa-graduation-cap"></i><span>Test</span></button>
-        <button onclick="showScreen('list')" id="nav-list"><i class="fa-solid fa-list-ul"></i><span>List</span></button>
-        <button onclick="showScreen('stats')" id="nav-stats"><i
-                class="fa-solid fa-chart-pie"></i><span>Stats</span></button>
-    </nav>
+    <div class="nav-overlay" id="navOverlay" onclick="toggleMenu(false)"></div><nav id="navigation" aria-label="メニュー" inert><div class="nav-brand"><img src="./favicon.svg?v=2" alt=""><span>不規則動詞活用アプリ</span><button class="icon-button" aria-label="閉じる" onclick="toggleMenu(false)"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="nav-indicator" id="navIndicator"></div><button onclick="showScreen('quiz')" id="nav-quiz" class="active" aria-current="page"><i class="ph ph-pencil-simple" aria-hidden="true"></i>練習</button><button onclick="showScreen('list')" id="nav-list"><i class="ph ph-list-bullets" aria-hidden="true"></i>単語一覧</button><button onclick="showScreen('stats')" id="nav-stats"><i class="ph ph-chart-bar" aria-hidden="true"></i>成績</button></nav>
 
     <script>
         const VERBS = [
@@ -1111,11 +232,14 @@
         let verbMistakes = JSON.parse(localStorage.getItem('verbMistakes_v9')) || {};
         let checkedVerbs = JSON.parse(localStorage.getItem('checkedVerbs_v9')) || {}; // 追加
         let inputStartTime = 0;
+        let nextQuestionTimer = null;
+        let detailReturnFocus = null;
 
         const els = {
             base: document.getElementById('inputBase'),
             past: document.getElementById('inputPast'),
             pp: document.getElementById('inputPP'),
+            btnBase: document.getElementById('btnBase'),
             btnPast: document.getElementById('btnPast'),
             btnPP: document.getElementById('btnPP'),
             meaning: document.getElementById('currentMeaning'),
@@ -1125,6 +249,7 @@
         };
 
         window.onload = () => {
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (els.modal.classList.contains('active')) closeModal(); else if (document.getElementById('navigation').classList.contains('open')) toggleMenu(false); } });
             applyTheme(settings.theme);
             initQuiz();
             renderList();
@@ -1170,23 +295,26 @@
             quizMode = mode;
             document.querySelectorAll('.mode-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.mode === mode);
+                btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
             });
             queue = []; // キューをリセット
             initQuiz();
         }
 
         function initQuiz() {
+            clearTimeout(nextQuestionTimer); nextQuestionTimer = null;
             if (queue.length === 0) {
                 queue = buildWeightedQueue();
                 if (queue.length === 0) {
                     // 対象がない場合
                     if (quizMode === 'checked') {
-                        els.meaning.innerHTML = '<span style="font-size:1.2rem; color:var(--text-dim);">Listでスターを付けた単語がありません</span>';
+                        els.meaning.innerHTML = '<span style="font-size:1.2rem; color:var(--text-dim);">お気に入りの単語がありません</span>';
                     } else {
                         els.meaning.textContent = "対象がありません";
                     }
+                    currentVerb = null;
                     resetInputs();
-                    [els.base, els.past, els.pp].forEach(i => i.disabled = true);
+                    [els.base, els.past, els.pp, els.btnBase, els.btnPast, els.btnPP].forEach(i => i.disabled = true);
                     return;
                 }
             }
@@ -1225,13 +353,15 @@
                 input.value = '';
                 input.classList.remove('correct', 'error', 'disabled');
                 input.disabled = true;
-                input.placeholder = "Waiting...";
+                input.placeholder = "";
             });
             els.base.disabled = false;
-            els.base.placeholder = "Enter...";
+            els.base.placeholder = "";
             if(queue.length > 0 || currentVerb) els.base.focus();
-            els.btnPast.classList.add('disabled');
-            els.btnPP.classList.add('disabled');
+            els.btnBase.disabled = !currentVerb;
+            els.btnPast.disabled = true; els.btnPP.disabled = true;
+            els.btnPast.classList.add('disabled'); els.btnPP.classList.add('disabled');
+            document.getElementById('answerFeedback').textContent = '';
         }
 
         function recordTime() {
@@ -1255,7 +385,7 @@
 
         function triggerCheck(type) {
             const input = type === 'base' ? els.base : type === 'past' ? els.past : els.pp;
-            if (input.disabled) return;
+            if (input.disabled || !currentVerb) return;
 
             const userVal = input.value.trim().toLowerCase();
             let isCorrect = false;
@@ -1270,23 +400,24 @@
                 input.classList.remove('error');
                 input.classList.add('correct');
                 input.disabled = true;
+                document.getElementById('answerFeedback').textContent = '';
+                (type === 'base' ? els.btnBase : type === 'past' ? els.btnPast : els.btnPP).disabled = true;
 
                 if (type === 'base') {
-                    els.past.disabled = false; els.past.placeholder = "Enter...";
-                    els.btnPast.classList.remove('disabled'); els.past.focus();
+                    els.past.disabled = false; els.past.placeholder = "";
+                    els.btnPast.disabled = false; els.btnPast.classList.remove('disabled'); els.past.focus();
                 } else if (type === 'past') {
-                    els.pp.disabled = false; els.pp.placeholder = "Enter...";
-                    els.btnPP.classList.remove('disabled'); els.pp.focus();
+                    els.pp.disabled = false; els.pp.placeholder = "";
+                    els.btnPP.disabled = false; els.btnPP.classList.remove('disabled'); els.pp.focus();
                 } else if (type === 'pp') {
-                    confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 }, colors: ['#a5b4fc', '#fbcfe8'] });
-                    setTimeout(initQuiz, 800);
+                    nextQuestionTimer = setTimeout(initQuiz, 300);
                 }
             } else {
                 stats.miss++;
                 // 単語ごとのミス数を記録
                 verbMistakes[currentVerb.base] = (verbMistakes[currentVerb.base] || 0) + 1;
-                input.classList.add('error', 'shake');
-                setTimeout(() => input.classList.remove('shake'), 400);
+                input.classList.add('error');
+                document.getElementById('answerFeedback').textContent = '不正解';
             }
             saveStats();
         }
@@ -1305,7 +436,8 @@
             
             const icon = e.currentTarget.querySelector('i');
             e.currentTarget.classList.toggle('checked', checkedVerbs[base]);
-            icon.className = checkedVerbs[base] ? 'fa-solid fa-star' : 'fa-regular fa-star';
+            icon.className = checkedVerbs[base] ? 'ph-fill ph-star' : 'ph ph-star';
+            e.currentTarget.setAttribute('aria-pressed', String(!!checkedVerbs[base]));
             
             // チェックモードのキューに影響するため、必要ならキューを更新
             if (quizMode === 'checked') queue = [];
@@ -1322,7 +454,7 @@
             // 平均解答時間の計算
             const avgMs = stats.total > 0 ? (stats.time || 0) / stats.total : 0;
             const avgSec = (avgMs / 1000).toFixed(1);
-            document.getElementById('statAvgTime').textContent = avgSec + 's';
+            document.getElementById('statAvgTime').textContent = avgSec + '秒';
 
             renderMistakeList();
         }
@@ -1335,7 +467,7 @@
                 .sort((a, b) => b[1] - a[1]);
 
             if (sorted.length === 0) {
-                container.innerHTML = '<div class="no-mistakes glass-panel">まだ間違いはありません </div>';
+                container.innerHTML = '<div class="no-mistakes glass-panel">間違えた単語はありません</div>';
                 return;
             }
 
@@ -1355,19 +487,19 @@
         }
 
         // インジケーターの位置を更新
-        function updateIndicator() {
-            const activeBtn = document.querySelector('nav button.active');
-            if (activeBtn) {
-                els.indicator.classList.add('stretching');
-                els.indicator.style.width = activeBtn.offsetWidth + 'px';
-                els.indicator.style.left = activeBtn.offsetLeft + 'px';
-                setTimeout(() => {
-                    els.indicator.classList.remove('stretching');
-                }, 300);
-            }
-        }
+        function updateIndicator() {}
 
         // 画面切り替え
+        function toggleMenu(open) {
+            const nav = document.getElementById('navigation');
+            nav.classList.toggle('open', open); nav.inert = !open;
+            document.querySelector('main').inert = open;
+            document.querySelector('header').inert = open;
+            document.getElementById('navOverlay').classList.toggle('open', open);
+            document.getElementById('menuButton').setAttribute('aria-expanded', String(open));
+            if (open) nav.querySelector('button').focus(); else document.getElementById('menuButton').focus();
+        }
+
         function showScreen(id) {
             // 全画面を非表示
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -1375,60 +507,25 @@
             document.getElementById(id + 'Screen').classList.add('active');
 
             // ボタンのアクティブ状態を更新
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
             document.getElementById('nav-' + id).classList.add('active');
+            document.getElementById('nav-' + id).setAttribute('aria-current', 'page');
+            document.getElementById('pageHeading').textContent = { quiz:'練習', list:'単語一覧', stats:'成績' }[id];
+            toggleMenu(false);
 
             updateIndicator();
 
             if (id === 'quiz') initQuiz();
             if (id === 'list') renderList();
-            if (id === 'stats') animateStatsNumbers();
+            if (id === 'stats') updateStatsUI();
         }
 
         // スロットマシン風数字アニメーション
-        function animateStatsNumbers() {
-            const avgMs = stats.total > 0 ? (stats.time || 0) / stats.total : 0;
-            const avgSec = (avgMs / 1000).toFixed(1);
-
-            const statElements = [
-                { el: document.getElementById('statAttempts'), value: stats.total, suffix: '' },
-                { el: document.getElementById('statCorrect'), value: stats.correct, suffix: '' },
-                { el: document.getElementById('statMiss'), value: stats.miss, suffix: '' },
-                { el: document.getElementById('statAccuracy'), value: stats.total === 0 ? 0 : Math.round((stats.correct / stats.total) * 100), suffix: '%' },
-                { el: document.getElementById('statAvgTime'), value: avgSec, suffix: 's', isFloat: true }
-            ];
-
-            const duration = 500; // 0.5秒
-            const interval = 50; // 0.05秒ごとに更新
-            const iterations = duration / interval;
-            let count = 0;
-
-            const animationInterval = setInterval(() => {
-                count++;
-                statElements.forEach(stat => {
-                    // ランダムな数字を表示
-                    let randomNum;
-                    if (stat.isFloat) {
-                        randomNum = (Math.random() * 5).toFixed(1);
-                    } else {
-                        randomNum = Math.floor(Math.random() * 100);
-                    }
-                    stat.el.textContent = randomNum + stat.suffix;
-                });
-
-                if (count >= iterations) {
-                    clearInterval(animationInterval);
-                    // 最終的に正しい値を表示
-                    statElements.forEach(stat => {
-                        stat.el.textContent = stat.value + stat.suffix;
-                    });
-                }
-            }, interval);
-        }
+        function animateStatsNumbers() { updateStatsUI(); }
 
         // 統計リセット
         function resetStats() {
-            if (!confirm('本当に統計をリセットしますか？')) return;
+            if (!confirm('回答履歴と成績をリセットしますか？')) return;
 
             stats = { total: 0, correct: 0, miss: 0, time: 0 };
             verbMistakes = {};
@@ -1440,7 +537,7 @@
             renderMistakeList();
 
             // リセット成功の紙吹雪
-            confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 }, colors: ['#a5b4fc', '#fbcfe8', '#86efac'] });
+            
         }
 
         function renderList(filterText = '') {
@@ -1470,27 +567,17 @@
 
                 if (group.length > 0) {
                     hasResults = true;
-                    htmlContent += `<div class="group-header">${type} Type</div>`;
+                    htmlContent += `<div class="group-header">${type}型</div>`;
                     group.forEach(verb => {
                         const pastDisplay = Array.isArray(verb.past) ? verb.past.join('/') : verb.past;
                         const ppDisplay = Array.isArray(verb.pp) ? verb.pp.join('/') : verb.pp;
                         const isChecked = checkedVerbs[verb.base] ? 'checked' : '';
-                        const starIcon = checkedVerbs[verb.base] ? 'fa-solid fa-star' : 'fa-regular fa-star';
+                        const starIcon = checkedVerbs[verb.base] ? 'ph-fill ph-star' : 'ph ph-star';
 
                         htmlContent += `
-                            <div class="verb-row glass-panel" onclick="openModal('${verb.base}')">
-                                <div style="display:flex; align-items:center;">
-                                    <div class="check-toggle ${isChecked}" onclick="toggleVerbCheck(event, '${verb.base}')">
-                                        <i class="${starIcon}"></i>
-                                    </div>
-                                    <div>
-                                        <div style="font-weight:800; font-size:1.1rem; color:var(--accent-main);">${verb.base}</div>
-                                        <div style="font-size:0.85rem; color:var(--text-dim); margin-top:4px;">
-                                            Past: ${pastDisplay} / PP: ${ppDisplay}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="meaning">${verb.meaning}</div>
+                            <div class="verb-row">
+                                <button class="check-toggle ${isChecked}" aria-label="${verb.base}をお気に入りに登録・解除" aria-pressed="${!!checkedVerbs[verb.base]}" onclick="toggleVerbCheck(event, '${verb.base}')"><i class="${starIcon}" aria-hidden="true"></i></button>
+                                <button class="verb-detail" onclick="openModal('${verb.base}')"><span><span class="verb-base">${verb.base}</span><span class="forms">${pastDisplay} / ${ppDisplay}</span></span><span class="meaning">${verb.meaning}</span></button>
                             </div>
                         `;
                     });
@@ -1498,7 +585,7 @@
             });
 
             if (!hasResults) {
-                htmlContent = '<div class="no-results">見つかりませんでした </div>';
+                htmlContent = '<div class="no-results">該当する単語はありません</div>';
             }
 
             container.innerHTML = htmlContent;
@@ -1513,29 +600,14 @@
             document.getElementById('modalPast').textContent = Array.isArray(v.past) ? v.past.join(' / ') : v.past;
             document.getElementById('modalPP').textContent = Array.isArray(v.pp) ? v.pp.join(' / ') : v.pp;
 
-            // 確実にscale(0)からスタートさせるためリセット
-            els.modal.classList.remove('closing', 'active');
-            els.modalCard.style.transform = 'scale(0)';
-            els.modalCard.style.opacity = '0';
-
-            // リフローを強制してからアニメーション開始
-            void els.modalCard.offsetWidth;
-
-            // インラインスタイルを削除してCSSに任せる
-            els.modalCard.style.transform = '';
-            els.modalCard.style.opacity = '';
+            detailReturnFocus = document.activeElement;
             els.modal.classList.add('active');
+            document.querySelector('main').inert = true;
+            document.querySelector('header').inert = true;
+            els.modal.querySelector('.modal-close').focus();
         }
 
-        function closeModal() {
-            els.modal.classList.add('closing');
-            els.modal.classList.remove('active');
-
-            // closingクラスを一定時間後に削除（次回開く時のため）
-            setTimeout(() => {
-                els.modal.classList.remove('closing');
-            }, 600);
-        }
+        function closeModal() { els.modal.classList.remove('active'); document.querySelector('main').inert = false; document.querySelector('header').inert = false; detailReturnFocus?.focus(); }
     </script>
 </body>
 
