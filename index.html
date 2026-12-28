@@ -10,18 +10,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
 :root{color-scheme:dark;--bg-primary:#1F2021;--surface:#2C2D2E;--hover:#3B3C3D;--text-main:#fff;--text-dim:#A3A4A4;--accent-main:#66A2DE;--success:#66DE84;--error:#DE6666;font:400 16px/1.5 "Noto Sans JP",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--text-main);min-height:100dvh;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:transparent}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--accent-main);outline-offset:3px}input:focus-visible{outline:2px solid var(--accent-main);outline-offset:2px}button,input,a{touch-action:manipulation}i{font-size:20px;line-height:1}header{max-width:760px;margin:auto;display:flex;align-items:center;padding:16px 24px;gap:16px}header h1{font-size:18px;font-weight:500;margin:0}.icon-button,.modal-close{height:44px;width:44px;display:grid;place-items:center;border-radius:10px;flex:none}.icon-button:hover,.modal-close:hover{background:var(--hover)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-primary);color:var(--text-main);min-height:100dvh;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit;cursor:pointer;border:0;background:transparent}button:disabled{cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--accent-main);outline-offset:3px}input:focus-visible{outline:2px solid var(--accent-main);outline-offset:2px}button,input,a{touch-action:manipulation}i{font-size:20px;line-height:1}.modal-close{height:44px;width:44px;display:grid;place-items:center;border-radius:10px;flex:none}.modal-close:hover{background:var(--hover)}
 main{width:min(100%,680px);margin:auto;padding:16px 32px 64px}.screen{display:none}.screen.active{display:block}.screen:focus{outline:none}.screen-title{font-size:22px;font-weight:500;margin:0 0 24px}.glass-panel{background:transparent}
 .mode-selector{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:32px;padding:4px;background:var(--surface);border-radius:12px}.mode-btn{flex:1;min-width:44px;min-height:40px;border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap;color:var(--text-dim);transition:background .2s,color .2s}.mode-btn:hover{background:var(--hover);color:#fff}.mode-btn.active{background:var(--hover);color:#fff}.mode-btn.active::after{content:"";display:block;margin:3px auto 0;width:12px;height:2px;border-radius:2px;background:var(--accent-main)}.mode-btn.active{padding-bottom:3px}.mode-btn i{font-size:18px}
 .quiz-card{padding:0 0 24px}.meaning-display{font-size:clamp(26px,6vw,38px);font-weight:500;letter-spacing:0;line-height:1.4;margin:0 0 32px;overflow-wrap:anywhere}.input-row{display:flex;align-items:flex-end;gap:12px;margin:0 0 20px}.input-container{flex:1;min-width:0}.field-label{display:block;margin:0 0 8px;font-size:14px;color:var(--text-dim)}.verb-input,.search-input{width:100%;background:var(--surface);border:1px solid transparent;border-radius:12px;min-height:52px;padding:12px 14px;color:var(--text-main);font-size:17px;outline:none}.verb-input::placeholder,.search-input::placeholder{color:var(--text-dim)}.verb-input:disabled{opacity:.65}.verb-input.correct{border-color:var(--success);opacity:1}.verb-input.error{border-color:var(--error)}.check-btn{width:52px;min-width:52px;height:52px;border-radius:12px;background:#fff;color:var(--bg-primary);display:grid;place-items:center;transition:background .2s}.check-btn:hover:not(.disabled){background:#D4D5D5}.check-btn.disabled,.check-btn:disabled{background:var(--surface);color:var(--text-dim);cursor:default}.feedback{min-height:24px;color:var(--error);margin:0;font-size:14px}
 .search-container{position:relative;margin:0 0 24px}.search-input{padding-left:44px;font-size:16px}.search-icon{position:absolute;left:14px;top:16px;color:var(--text-dim);pointer-events:none}.group-header{margin:28px 0 10px;font-size:14px;font-weight:500;color:var(--text-dim)}.verb-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;min-height:68px;border-radius:12px}.verb-row:hover{background:var(--surface)}.verb-detail{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:68px;width:100%;padding:8px 10px 8px 0}.verb-detail>span:first-child{min-width:0}.verb-base{display:block;font-size:17px;font-weight:500}.forms{display:block;color:var(--text-dim);font-size:13px;overflow-wrap:anywhere}.meaning{color:var(--text-dim);font-size:14px;text-align:right;max-width:40%}.check-toggle{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;color:var(--text-dim)}.check-toggle:hover{background:var(--hover)}.check-toggle.checked{color:var(--accent-main)}.no-results,.no-mistakes{color:var(--text-dim);padding:20px 0;font-size:14px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-bottom:32px}.stat-item{padding:4px 0;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}.stat-value{font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}.stat-label{font-size:14px;color:var(--text-dim)}.mistake-list{display:grid;gap:4px}.mistake-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px}.mistake-info{display:grid;gap:4px}.mistake-word{font-size:16px}.mistake-meaning,.mistake-count{color:var(--text-dim);font-size:14px}.reset-btn{margin-top:32px;color:var(--error);border-radius:10px;min-height:44px;padding:8px 12px;display:flex;align-items:center;gap:8px}.reset-btn:hover{background:var(--surface)}
-nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1100;width:min(320px,86vw);height:100dvh;flex-direction:column;gap:4px;background:var(--surface);padding:20px;overflow:auto}.nav-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:1099}.nav-overlay.open{display:block}.nav-brand{display:flex;gap:12px;align-items:center;padding:8px 8px 24px;font-size:15px}.nav-brand img{width:32px;height:32px}.nav-brand .icon-button{margin-left:auto}.nav-indicator{display:none}nav button:not(.icon-button){display:flex;align-items:center;gap:14px;padding:12px;min-height:48px;text-align:left;border-radius:10px;color:var(--text-dim)}nav button:hover,nav button.active{background:var(--hover);color:#fff}nav button.active i{color:var(--accent-main)}
 .modal-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:#0008;z-index:2000}.modal-overlay.active{display:flex}.modal-card{width:min(100%,440px);max-height:calc(100dvh - 48px);overflow:auto;background:var(--surface);padding:24px;border-radius:18px;position:relative}.modal-close{margin-left:auto}.modal-meaning{font-size:25px;font-weight:500;margin:4px 0 24px}.modal-grid{display:grid;gap:16px}.modal-cell{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.modal-label{color:var(--text-dim);font-size:14px;flex:none}.modal-value{font-size:18px;overflow-wrap:anywhere;text-align:right}
-@media(max-width:450px){header{padding:12px 16px}main{padding:12px 20px 48px}.meaning-display{margin-bottom:28px}.mode-selector{gap:2px}.mode-btn{font-size:12px;padding-inline:5px}.stat-grid{gap:16px}.stat-value{font-size:26px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:450px){main{padding:12px 20px 48px}.meaning-display{margin-bottom:28px}.mode-selector{gap:2px}.mode-btn{font-size:12px;padding-inline:5px}.stat-grid{gap:16px}.stat-value{font-size:26px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Three task tabs; intentional, in-flow navigation in place of the global header. */
+.section-tabs{--tab-index:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:0;margin:0 0 32px;padding:0 0 5px;background:transparent}
+.section-tabs button{position:relative;min-height:48px;border-radius:10px;padding:10px 8px;font-size:15px;font-weight:500;white-space:nowrap;color:var(--text-dim);transition:background .2s,color .2s}
+.section-tabs button:hover{background:var(--surface);color:var(--text-main)}
+.section-tabs button.active{background:var(--surface);color:var(--text-main)}
+.tab-indicator{position:absolute;bottom:0;left:0;width:33.333333%;height:3px;transform:translateX(calc(var(--tab-index)*100%));pointer-events:none;transition:transform .36s cubic-bezier(.2,.75,.25,1)}
+.tab-indicator::after{content:"";display:block;width:24px;height:3px;border-radius:3px;background:var(--accent-main);margin:auto}
+main{padding-top:24px}
+.screen[hidden]{display:none}
+.feedback:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.verb-input:disabled:not(.correct){opacity:.6}
+.check-btn.answered{background:var(--surface);color:var(--success)}
+.verb-input.correct{border-color:var(--success)}
+.verb-input.error{border-color:var(--error)}
+.feedback{min-height:0;margin-top:8px;color:var(--error)}
+.dialog-open{overflow:hidden}
+.celebration-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2100}
+/* One-shot feedback and transitions from the earlier version; no ambient effects. */
+.screen.active{animation:screenFadeIn .5s cubic-bezier(.2,.75,.25,1) both}
+.meaning-animate{animation:meaningPop .5s cubic-bezier(.2,.85,.25,1.35) both}
+.bounce-animate{animation:bounceInput .6s cubic-bezier(.2,.85,.25,1.15) both}
+.shake-animate{animation:shakeEffect .4s ease both}
+.round-animate{animation:celebrateBounce .7s cubic-bezier(.2,.85,.25,1.15) both}
+.stat-value.count-animate,.mistake-count.count-animate{animation:pulseCount 2s cubic-bezier(.2,.85,.25,1.15) both;transform-origin:left center}
+.no-mistakes.empty-animate{animation:celebrateBounce 1s cubic-bezier(.2,.85,.25,1.15) both;transform-origin:left center}
+.modal-overlay.active{animation:overlayIn .3s ease both}
+.modal-overlay.active .modal-card{animation:modalOpen .7s cubic-bezier(.16,1,.3,1) both}
+.modal-overlay.active .modal-cell{animation:cellSlideUp .6s cubic-bezier(.2,.85,.25,1.15) both}
+.modal-overlay.active .modal-cell:nth-child(1){animation-delay:.1s}
+.modal-overlay.active .modal-cell:nth-child(2){animation-delay:.2s}
+.modal-overlay.active .modal-cell:nth-child(3){animation-delay:.3s}
+.modal-overlay.active.closing{animation:overlayOut .6s ease both;pointer-events:none}
+.modal-overlay.active.closing .modal-card{animation:modalClose .6s cubic-bezier(.7,0,.84,0) both}
+@keyframes screenFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes meaningPop{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes bounceInput{0%,100%{transform:scale(1)}40%{transform:scale(1.065)}}
+@keyframes shakeEffect{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pulseCount{0%,100%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes celebrateBounce{0%{opacity:.75;transform:scale(.975)}45%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+@keyframes overlayOut{0%,35%{opacity:1}100%{opacity:0}}
+@keyframes modalOpen{from{opacity:0;transform:scale(.74)}to{opacity:1;transform:scale(1)}}
+@keyframes modalClose{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.74)}}
+@keyframes cellSlideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:450px){main{padding-top:20px}.section-tabs{margin-bottom:24px}.section-tabs button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.celebration-canvas{display:none}}
 </style>
 </head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FEQNPVE62W"></script>
@@ -35,10 +82,15 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
 
 <body data-theme="dark">
 
-    <header><button class="icon-button" id="menuButton" aria-label="メニューを開く" aria-expanded="false" aria-controls="navigation" onclick="toggleMenu(true)"><i class="ph ph-list" aria-hidden="true"></i></button><h1 id="pageHeading">練習</h1></header>
-
     <main>
-        <section id="quizScreen" class="screen active">
+        <div id="navigation" class="section-tabs" role="tablist" aria-label="画面">
+            <button type="button" id="nav-quiz" class="active" role="tab" aria-controls="quizScreen" aria-selected="true" tabindex="0" onclick="showScreen('quiz')">練習</button>
+            <button type="button" id="nav-list" role="tab" aria-controls="listScreen" aria-selected="false" tabindex="-1" onclick="showScreen('list')">単語一覧</button>
+            <button type="button" id="nav-stats" role="tab" aria-controls="statsScreen" aria-selected="false" tabindex="-1" onclick="showScreen('stats')">成績</button>
+            <span class="tab-indicator" id="navIndicator" aria-hidden="true"></span>
+        </div>
+
+        <section id="quizScreen" role="tabpanel" aria-labelledby="nav-quiz" class="screen active">
             <div class="mode-selector glass-panel">
                 <button onclick="setQuizMode('random')" class="mode-btn active" data-mode="random" aria-pressed="true">すべて</button>
                 <button onclick="setQuizMode('checked')" class="mode-btn" data-mode="checked" aria-pressed="false" aria-label="お気に入りの単語"><i class="ph ph-star" aria-hidden="true"></i></button>
@@ -57,7 +109,7 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
                         <input type="text" class="verb-input" id="inputBase" placeholder="" spellcheck="false"
                             autocomplete="off">
                     </div>
-                    <button class="check-btn" id="btnBase" aria-label="原形を回答" onclick="triggerCheck('base')"><i
+                    <button class="check-btn" id="btnBase" aria-label="原形を回答" disabled onclick="triggerCheck('base')"><i
                             class="ph ph-arrow-right" aria-hidden="true"></i></button>
                 </div>
 
@@ -80,10 +132,10 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
                     <button class="check-btn disabled" id="btnPP" aria-label="過去分詞を回答" disabled onclick="triggerCheck('pp')"><i
                             class="ph ph-check" aria-hidden="true"></i></button>
                 </div>
-            <p class="feedback" id="answerFeedback" role="status"></p></div>
+            <p class="feedback" id="answerFeedback" role="status" aria-atomic="true"></p></div>
         </section>
 
-        <section id="listScreen" class="screen">
+        <section id="listScreen" role="tabpanel" aria-labelledby="nav-list" class="screen" hidden>
             <div class="search-container">
                 <i class="ph ph-magnifying-glass search-icon" aria-hidden="true"></i>
                 <input type="text" class="search-input" id="searchInput" aria-label="単語を検索" placeholder="単語を検索">
@@ -91,7 +143,7 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             <div class="verb-list" id="verbList"></div>
         </section>
 
-        <section id="statsScreen" class="screen">
+        <section id="statsScreen" role="tabpanel" aria-labelledby="nav-stats" class="screen" hidden>
             <div class="stat-grid">
                 <div class="stat-item glass-panel">
                     <div class="stat-value" id="statAttempts">0</div>
@@ -123,7 +175,7 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
         </section>
     </main>
 
-    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true" onclick="closeModal()">
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMeaning" id="modalCard" onclick="event.stopPropagation()">
             <button class="modal-close" aria-label="閉じる" onclick="closeModal()"><i class="ph ph-x" aria-hidden="true"></i></button>
             <div class="modal-meaning" id="modalMeaning">意味</div>
@@ -143,8 +195,6 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             </div>
         </div>
     </div>
-
-    <div class="nav-overlay" id="navOverlay" onclick="toggleMenu(false)"></div><nav id="navigation" aria-label="メニュー" inert><div class="nav-brand"><img src="./favicon.svg?v=2" alt=""><span>不規則動詞活用アプリ</span><button class="icon-button" aria-label="閉じる" onclick="toggleMenu(false)"><i class="ph ph-x" aria-hidden="true"></i></button></div><div class="nav-indicator" id="navIndicator"></div><button onclick="showScreen('quiz')" id="nav-quiz" class="active" aria-current="page"><i class="ph ph-pencil-simple" aria-hidden="true"></i>練習</button><button onclick="showScreen('list')" id="nav-list"><i class="ph ph-list-bullets" aria-hidden="true"></i>単語一覧</button><button onclick="showScreen('stats')" id="nav-stats"><i class="ph ph-chart-bar" aria-hidden="true"></i>成績</button></nav>
 
     <script>
         const VERBS = [
@@ -234,6 +284,113 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
         let inputStartTime = 0;
         let nextQuestionTimer = null;
         let detailReturnFocus = null;
+        let activeScreen = 'quiz';
+        let modalCloseTimer = null;
+        let statsAnimation = null;
+        let confettiFrame = null;
+        let confettiCanvas = null;
+        const screenIds = ['quiz', 'list', 'stats'];
+        const fieldNames = {base:'原形', past:'過去形', pp:'過去分詞'};
+        const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function animateOnce(el, className) {
+            el.classList.remove(className);
+            if (reducedMotion()) return;
+            void el.offsetWidth;
+            el.classList.add(className);
+        }
+
+        function celebrate(particleCount, spread) {
+            if (confettiFrame !== null) cancelAnimationFrame(confettiFrame);
+            confettiCanvas?.remove();
+            confettiFrame = null;
+            confettiCanvas = null;
+            if (reducedMotion()) return;
+            // Reuse the previous version's pinned celebration library; the local canvas keeps
+            // feedback available even when the CDN cannot be loaded.
+            if (typeof window.confetti === 'function') {
+                try {
+                    window.confetti.reset?.();
+                    window.confetti({particleCount,spread,origin:{y:.6},colors:['#66A2DE','#B39BE3','#66DE84','#FFFFFF'],disableForReducedMotion:true});
+                    return;
+                } catch {}
+            }
+            const canvas = document.createElement('canvas');
+            canvas.className = 'celebration-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            document.body.append(canvas);
+            confettiCanvas = canvas;
+            ctx.scale(dpr, dpr);
+            const colors = ['#66A2DE', '#B39BE3', '#66DE84', '#FFFFFF'];
+            const particles = Array.from({length:particleCount}, (_, i) => {
+                const angle = (-90 + (Math.random() - .5) * spread) * Math.PI / 180;
+                const velocity = 420 + Math.random() * 420;
+                return {
+                    x: width * .5, y: height * .60,
+                    vx: Math.cos(angle)*velocity, vy: Math.sin(angle)*velocity,
+                    color:colors[i % colors.length], size:5+Math.random()*6,
+                    angle:Math.random()*Math.PI, spin:(Math.random()-.5)*12,
+                    drift:(Math.random()-.5)*65
+                };
+            });
+            const start = performance.now(), duration = 1400;
+            function draw(now) {
+                if (reducedMotion() || now-start >= duration) {
+                    canvas.remove(); confettiCanvas = null; confettiFrame = null; return;
+                }
+                const t = (now-start)/1000;
+                ctx.clearRect(0,0,width,height);
+                ctx.globalAlpha = Math.min(1, (duration-(now-start))/360);
+                for (const p of particles) {
+                    ctx.save();
+                    ctx.translate(p.x + p.vx*t + p.drift*t*t, p.y + p.vy*t + 470*t*t);
+                    ctx.rotate(p.angle+p.spin*t);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*0.66);
+                    ctx.restore();
+                }
+                confettiFrame = requestAnimationFrame(draw);
+            }
+            confettiFrame = requestAnimationFrame(draw);
+        }
+
+        function setFeedback(message = '') {
+            const feedback = document.getElementById('answerFeedback');
+            feedback.textContent = message;
+        }
+
+        function fieldButton(type) {
+            return type === 'base' ? els.btnBase : type === 'past' ? els.btnPast : els.btnPP;
+        }
+
+        function refreshAnswerButton(type) {
+            const input = els[type], btn = fieldButton(type);
+            btn.disabled = input.disabled || !currentVerb || !input.value.trim();
+            btn.classList.toggle('disabled', btn.disabled);
+        }
+
+        function resetAnswerButton(type) {
+            const btn = fieldButton(type);
+            btn.querySelector('i').className = type === 'pp' ? 'ph ph-check' : 'ph ph-arrow-right';
+            btn.setAttribute('aria-label', fieldNames[type] + 'を回答');
+            refreshAnswerButton(type);
+        }
+
+        function markAnswerCorrect(type) {
+            const btn=fieldButton(type);
+            btn.querySelector('i').className = 'ph ph-check';
+            btn.setAttribute('aria-label',fieldNames[type]+'・正解');
+            btn.disabled = true;
+            btn.classList.remove('disabled');
+            btn.classList.add('answered');
+        }
 
         const els = {
             base: document.getElementById('inputBase'),
@@ -249,7 +406,20 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
         };
 
         window.onload = () => {
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (els.modal.classList.contains('active')) closeModal(); else if (document.getElementById('navigation').classList.contains('open')) toggleMenu(false); } });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && els.modal.classList.contains('active')) closeModal();
+                if (e.key === 'Tab' && els.modal.classList.contains('active')) {
+                    e.preventDefault(); els.modal.querySelector('.modal-close').focus();
+                }
+            });
+            document.getElementById('navigation').addEventListener('keydown', e => {
+                const index = screenIds.indexOf(activeScreen);
+                const next = {ArrowLeft:(index+2)%3,ArrowRight:(index+1)%3,Home:0,End:2}[e.key];
+                if (next === undefined) return;
+                e.preventDefault();
+                showScreen(screenIds[next]);
+                document.getElementById('nav-'+screenIds[next]).focus();
+            });
             applyTheme(settings.theme);
             initQuiz();
             renderList();
@@ -258,10 +428,18 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
 
             [els.base, els.past, els.pp].forEach(input => {
                 input.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
+                    if (e.key === 'Enter' && !e.isComposing && !input.disabled && input.value.trim()) {
                         recordTime(); // エンターキーでも時間を記録
                         triggerCheck(input.id.replace('input', '').toLowerCase());
                     }
+                });
+                input.addEventListener('input', () => {
+                    if (input.classList.contains('error')) {
+                        input.classList.remove('error','shake-animate');
+                        input.removeAttribute('aria-invalid');
+                        setFeedback();
+                    }
+                    refreshAnswerButton(input.id.replace('input', '').toLowerCase());
                 });
 
                 // フォーカス時に計測開始
@@ -274,7 +452,6 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
                     recordTime();
                 });
             });
-            window.addEventListener('resize', updateIndicator);
 
             // 検索機能のイベントリスナー
             document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -301,7 +478,7 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             initQuiz();
         }
 
-        function initQuiz() {
+        function initQuiz(focusAnswer = true) {
             clearTimeout(nextQuestionTimer); nextQuestionTimer = null;
             if (queue.length === 0) {
                 queue = buildWeightedQueue();
@@ -313,14 +490,16 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
                         els.meaning.textContent = "対象がありません";
                     }
                     currentVerb = null;
-                    resetInputs();
+                    resetInputs(focusAnswer);
                     [els.base, els.past, els.pp, els.btnBase, els.btnPast, els.btnPP].forEach(i => i.disabled = true);
+                    animateOnce(els.meaning, 'meaning-animate');
                     return;
                 }
             }
             currentVerb = queue.pop();
             els.meaning.textContent = currentVerb.meaning;
-            resetInputs();
+            if (activeScreen === 'quiz') animateOnce(els.meaning, 'meaning-animate');
+            resetInputs(focusAnswer);
         }
 
         function buildWeightedQueue() {
@@ -348,20 +527,22 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             return _.shuffle(weighted);
         }
 
-        function resetInputs() {
+        function resetInputs(focusAnswer = true) {
             [els.base, els.past, els.pp].forEach(input => {
                 input.value = '';
-                input.classList.remove('correct', 'error', 'disabled');
+                input.classList.remove('correct', 'error', 'disabled', 'bounce-animate', 'shake-animate');
+                input.removeAttribute('aria-invalid');
                 input.disabled = true;
                 input.placeholder = "";
             });
-            els.base.disabled = false;
+            els.base.disabled = !currentVerb;
             els.base.placeholder = "";
-            if(queue.length > 0 || currentVerb) els.base.focus();
-            els.btnBase.disabled = !currentVerb;
-            els.btnPast.disabled = true; els.btnPP.disabled = true;
-            els.btnPast.classList.add('disabled'); els.btnPP.classList.add('disabled');
-            document.getElementById('answerFeedback').textContent = '';
+            for (const type of ['base','past','pp']) {
+                fieldButton(type).classList.remove('answered');
+                resetAnswerButton(type);
+            }
+            if (focusAnswer && activeScreen === 'quiz' && currentVerb) els.base.focus();
+            setFeedback();
         }
 
         function recordTime() {
@@ -385,7 +566,7 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
 
         function triggerCheck(type) {
             const input = type === 'base' ? els.base : type === 'past' ? els.past : els.pp;
-            if (input.disabled || !currentVerb) return;
+            if (input.disabled || !currentVerb || !input.value.trim()) return;
 
             const userVal = input.value.trim().toLowerCase();
             let isCorrect = false;
@@ -397,27 +578,33 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             stats.total++;
             if (isCorrect) {
                 stats.correct++;
-                input.classList.remove('error');
+                input.classList.remove('error', 'shake-animate');
+                input.removeAttribute('aria-invalid');
                 input.classList.add('correct');
+                animateOnce(input,'bounce-animate');
                 input.disabled = true;
-                document.getElementById('answerFeedback').textContent = '';
-                (type === 'base' ? els.btnBase : type === 'past' ? els.btnPast : els.btnPP).disabled = true;
+                setFeedback();
+                markAnswerCorrect(type);
 
                 if (type === 'base') {
                     els.past.disabled = false; els.past.placeholder = "";
-                    els.btnPast.disabled = false; els.btnPast.classList.remove('disabled'); els.past.focus();
+                    refreshAnswerButton('past'); els.past.focus();
                 } else if (type === 'past') {
                     els.pp.disabled = false; els.pp.placeholder = "";
-                    els.btnPP.disabled = false; els.btnPP.classList.remove('disabled'); els.pp.focus();
+                    refreshAnswerButton('pp'); els.pp.focus();
                 } else if (type === 'pp') {
-                    nextQuestionTimer = setTimeout(initQuiz, 300);
+                    animateOnce(document.getElementById('quizCard'),'round-animate');
+                    celebrate(60,70);
+                    nextQuestionTimer = setTimeout(initQuiz,reducedMotion()?300:800);
                 }
             } else {
                 stats.miss++;
                 // 単語ごとのミス数を記録
                 verbMistakes[currentVerb.base] = (verbMistakes[currentVerb.base] || 0) + 1;
                 input.classList.add('error');
-                document.getElementById('answerFeedback').textContent = '不正解';
+                input.setAttribute('aria-invalid','true');
+                animateOnce(input,'shake-animate');
+                setFeedback('不正解');
             }
             saveStats();
         }
@@ -443,19 +630,24 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             if (quizMode === 'checked') queue = [];
         }
 
-        function updateStatsUI() {
-            document.getElementById('statAttempts').textContent = stats.total;
-            document.getElementById('statCorrect').textContent = stats.correct;
-            document.getElementById('statMiss').textContent = stats.miss;
-
-            const acc = stats.total === 0 ? 0 : Math.round((stats.correct / stats.total) * 100);
-            document.getElementById('statAccuracy').textContent = acc + '%';
-
-            // 平均解答時間の計算
+        function statsValues() {
             const avgMs = stats.total > 0 ? (stats.time || 0) / stats.total : 0;
-            const avgSec = (avgMs / 1000).toFixed(1);
-            document.getElementById('statAvgTime').textContent = avgSec + '秒';
+            return [stats.total,stats.correct,stats.miss,
+                stats.total === 0 ? 0 : Math.round((stats.correct / stats.total) * 100),avgMs / 1000];
+        }
 
+        function paintStats(values) {
+            const ids = ['statAttempts','statCorrect','statMiss','statAccuracy','statAvgTime'];
+            ids.forEach((id,index) => {
+                const value = index === 4 ? values[index].toFixed(1)+'秒' : Math.round(values[index])+(index===3?'%':'');
+                document.getElementById(id).textContent = value;
+            });
+        }
+
+        function updateStatsUI() {
+            if (statsAnimation !== null) cancelAnimationFrame(statsAnimation);
+            statsAnimation = null;
+            paintStats(statsValues());
             renderMistakeList();
         }
 
@@ -486,58 +678,67 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             }).join('');
         }
 
-        // インジケーターの位置を更新
-        function updateIndicator() {}
-
-        // 画面切り替え
-        function toggleMenu(open) {
-            const nav = document.getElementById('navigation');
-            nav.classList.toggle('open', open); nav.inert = !open;
-            document.querySelector('main').inert = open;
-            document.querySelector('header').inert = open;
-            document.getElementById('navOverlay').classList.toggle('open', open);
-            document.getElementById('menuButton').setAttribute('aria-expanded', String(open));
-            if (open) nav.querySelector('button').focus(); else document.getElementById('menuButton').focus();
+        function updateIndicator() {
+            document.getElementById('navigation').style.setProperty('--tab-index',String(screenIds.indexOf(activeScreen)));
         }
 
         function showScreen(id) {
-            // 全画面を非表示
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            // 指定画面を表示
-            document.getElementById(id + 'Screen').classList.add('active');
-
-            // ボタンのアクティブ状態を更新
-            document.querySelectorAll('nav button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
-            document.getElementById('nav-' + id).classList.add('active');
-            document.getElementById('nav-' + id).setAttribute('aria-current', 'page');
-            document.getElementById('pageHeading').textContent = { quiz:'練習', list:'単語一覧', stats:'成績' }[id];
-            toggleMenu(false);
-
+            if (!screenIds.includes(id) || activeScreen === id) return;
+            if (statsAnimation !== null) {
+                cancelAnimationFrame(statsAnimation); statsAnimation = null; paintStats(statsValues());
+            }
+            activeScreen = id;
+            screenIds.forEach(key => {
+                const active=key===id, panel=document.getElementById(key+'Screen'), tab=document.getElementById('nav-'+key);
+                panel.hidden=!active;
+                panel.classList.toggle('active',active);
+                tab.classList.toggle('active',active);
+                tab.setAttribute('aria-selected',String(active));
+                tab.tabIndex=active?0:-1;
+            });
             updateIndicator();
-
-            if (id === 'quiz') initQuiz();
-            if (id === 'list') renderList();
-            if (id === 'stats') updateStatsUI();
+            if (id === 'quiz') {
+                if (!currentVerb) initQuiz(false);
+                else animateOnce(els.meaning,'meaning-animate');
+            }
+            if (id === 'list') renderList(document.getElementById('searchInput').value);
+            if (id === 'stats') animateStatsNumbers();
         }
 
-        // スロットマシン風数字アニメーション
-        function animateStatsNumbers() { updateStatsUI(); }
+        function animateStatsNumbers(from = [0,0,0,0,0]) {
+            if (statsAnimation !== null) cancelAnimationFrame(statsAnimation);
+            statsAnimation = null;
+            renderMistakeList();
+            const target = statsValues();
+            if (reducedMotion()) { paintStats(target); return; }
+            document.querySelectorAll('#statsScreen .stat-value, #statsScreen .mistake-count').forEach(el=>animateOnce(el,'count-animate'));
+            const empty = document.querySelector('#statsScreen .no-mistakes');
+            if (empty) animateOnce(empty,'empty-animate');
+            const start = performance.now();
+            function step(now) {
+                const progress = Math.min(1,(now-start)/500);
+                const eased = 1-Math.pow(1-progress,3);
+                paintStats(target.map((value,i)=>from[i]+(value-from[i])*eased));
+                statsAnimation = progress < 1 && !reducedMotion() ? requestAnimationFrame(step) : null;
+                if (statsAnimation === null) paintStats(target);
+            }
+            paintStats(from);
+            statsAnimation = requestAnimationFrame(step);
+        }
 
         // 統計リセット
         function resetStats() {
             if (!confirm('回答履歴と成績をリセットしますか？')) return;
 
+            const previous = statsValues();
             stats = { total: 0, correct: 0, miss: 0, time: 0 };
             verbMistakes = {};
             localStorage.setItem('verbStats_v9', JSON.stringify(stats));
             localStorage.setItem('verbMistakes_v9', JSON.stringify(verbMistakes));
 
             // アニメーション付きで更新
-            animateStatsNumbers();
-            renderMistakeList();
-
-            // リセット成功の紙吹雪
-            
+            animateStatsNumbers(previous);
+            celebrate(100,100);
         }
 
         function renderList(filterText = '') {
@@ -600,14 +801,30 @@ nav{display:none}nav.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:1
             document.getElementById('modalPast').textContent = Array.isArray(v.past) ? v.past.join(' / ') : v.past;
             document.getElementById('modalPP').textContent = Array.isArray(v.pp) ? v.pp.join(' / ') : v.pp;
 
+            if (els.modal.classList.contains('active')) return;
             detailReturnFocus = document.activeElement;
             els.modal.classList.add('active');
+            els.modal.setAttribute('aria-hidden','false');
+            document.body.classList.add('dialog-open');
             document.querySelector('main').inert = true;
-            document.querySelector('header').inert = true;
             els.modal.querySelector('.modal-close').focus();
         }
 
-        function closeModal() { els.modal.classList.remove('active'); document.querySelector('main').inert = false; document.querySelector('header').inert = false; detailReturnFocus?.focus(); }
+        function closeModal() {
+            if (!els.modal.classList.contains('active') || modalCloseTimer !== null) return;
+            const done = () => {
+                els.modal.classList.remove('active','closing');
+                document.body.classList.remove('dialog-open');
+                document.querySelector('main').inert = false;
+                modalCloseTimer = null;
+                detailReturnFocus?.focus();
+                els.modal.setAttribute('aria-hidden','true');
+                detailReturnFocus = null;
+            };
+            if (reducedMotion()) { done(); return; }
+            els.modal.classList.add('closing');
+            modalCloseTimer = setTimeout(done,600);
+        }
     </script>
 </body>
 
