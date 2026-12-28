@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Irregular Verbs Master</title>
+    <meta name="color-scheme" content="dark"><meta name="theme-color" content="#1F2021"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><title>Irregular Verbs Master</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -907,7 +907,6 @@
             <div class="logo">VERB MASTER</div>
             <div class="logo-subtitle"><a href="https://github.com/chilu-da" target="_blank">by chiluda</a></div>
         </div>
-        <button class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
     </header>
 
     <main>
@@ -1150,8 +1149,6 @@
                     recordTime();
                 });
             });
-
-            document.getElementById('themeBtn').onclick = toggleTheme;
             window.addEventListener('resize', updateIndicator);
 
             // 検索機能のイベントリスナー
@@ -1160,16 +1157,13 @@
             });
         };
 
-        function applyTheme(t) {
+        function applyTheme() {
+            const t = 'dark';
             document.body.setAttribute('data-theme', t);
-            document.querySelector('#themeBtn i').className = t === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
             settings.theme = t;
             localStorage.setItem('verbSettings_v9', JSON.stringify(settings));
         }
 
-        function toggleTheme() {
-            applyTheme(settings.theme === 'dark' ? 'light' : 'dark');
-        }
 
         // クイズモードの設定
         function setQuizMode(mode) {
